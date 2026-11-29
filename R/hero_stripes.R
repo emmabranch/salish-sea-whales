@@ -7,7 +7,7 @@ hero_stripes <- function(whales, last_full_year) {
     filter(common == "Humpback whale", year >= 2000, year <= last_full_year) |>
     count(year) |>
     complete(year = 2000:last_full_year, fill = list(n = 0))
-  pal <- scales::col_numeric(c("#22324a", "#5e3a58", "#8a4a72", "#cf86ae", "#f0bcd8"),
+  pal <- scales::col_numeric(c("#071a45", "#0b3a9a", "#0056D6", "#7AAFFF", "#FDA4A4"),
                              domain = range(log1p(per_year$n)))
   rects <- paste0(sprintf('<rect x="%d" y="0" width="1" height="1" fill="%s"/>',
                           seq_len(nrow(per_year)) - 1, pal(log1p(per_year$n))),

@@ -1,12 +1,20 @@
-/* Whales of the Salish Sea: project colours (Dusk mauve) */
+/* Whales of the Salish Sea: project colours (Ocean blue, Colour block style) */
 /*-- scss:defaults --*/
 
 /*-- scss:rules --*/
 :root {
-  --eb-accent: #8a4a72;
-  --eb-accent-2: #cf86ae;
-  --eb-accent-light: #f0bcd8;
-  --eb-hero-glow: rgba(207, 134, 174, 0.30);
+  --eb-accent: #0056D6;
+  --eb-accent-2: #FDA4A4;
+  --eb-accent-light: #7AAFFF;
+  --eb-pop: #FDA4A4;
+  --eb-hero-glow: rgba(253, 164, 164, 0.22);
+  /* Colour block style: hero in the main colour, paper text, pop accent words and button */
+  --eb-hero-shade: 0, 86, 214;
+  --eb-hero-ink: #F3EEE3;
+  --eb-hero-accent: var(--eb-pop);
+  --eb-hero-btn: var(--eb-pop);
+  --eb-hero-btn-ink: #111111;
+  --eb-stripe: #111111;
 }
 
 /* Interactive map and sound widgets sit on their own dark card.
