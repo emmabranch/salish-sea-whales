@@ -126,6 +126,8 @@ rate <- effort$effort |>
   filter(year >= 2015, year <= last_full_year) |>
   mutate(common = factor(common, levels = names(species_colours)))
 rate_end <- rate |> filter(year == last_full_year)
+rate_excl <- effort$humpback_by_observer |>
+  filter(year >= 2015, year <= last_full_year)
 
 rate_plot <- ggplot(rate, aes(year, per_1000_observations, colour = common)) +
   annotate("rect", xmin = 2019.6, xmax = 2020.4, ymin = -Inf, ymax = Inf,
@@ -134,13 +136,15 @@ rate_plot <- ggplot(rate, aes(year, per_1000_observations, colour = common)) +
            colour = ink_soft, size = 3.3) +
   geom_line(linewidth = 1.1) +
   geom_point(size = 1.8) +
+  geom_line(data = rate_excl, aes(year, per_1000_excl), inherit.aes = FALSE,
+            colour = species_colours[["Humpback whale"]], linewidth = 1, linetype = "22") +
   geom_text(data = rate_end, aes(label = common), hjust = 0, nudge_x = 0.25, size = 3.8) +
   scale_colour_manual(values = species_colours) +
   scale_x_continuous(breaks = seq(2015, last_full_year, 2),
                      expand = expansion(mult = c(0.02, 0.22))) +
   coord_cartesian(clip = "off") +
-  labs(title = "After allowing for watchers, humpbacks still rose",
-       subtitle = "Whale sightings per 1,000 iNaturalist marine observations in the Salish Sea",
+  labs(title = "Whale sightings per 1,000 iNaturalist observations",
+       subtitle = "Salish Sea. Dashed line: humpbacks without the most active observer",
        x = NULL, y = "Sightings per 1,000 observations",
        caption = str_wrap("Data: OBIS (iNaturalist research-grade observations). As people log more tide pools and birds, every whale rate is diluted over time.", 105)) +
   theme_story()

@@ -74,6 +74,34 @@ inat_sightings <- whales |>
   filter(source == "iNaturalist") |>
   count(year, common, name = "inat_whale_sightings")
 
+# --- Observer concentration ---------------------------------------------------
+# iNaturalist records carry the observer's name. A single very active observer
+# can drive a whole year's count, so find the observer with the most humpback
+# records in the last full year and rebuild the humpback rate without them.
+
+observers <- whales |>
+  filter(source == "iNaturalist") |>
+  left_join(select(whales_raw, id, recordedBy), by = c("obis_id" = "id"))
+
+last_full <- as.integer(format(Sys.Date(), "%Y")) - 1
+top_observer <- observers |>
+  filter(common == "Humpback whale", year == last_full) |>
+  count(recordedBy, sort = TRUE) |>
+  slice(1) |>
+  pull(recordedBy)
+
+humpback_by_observer <- observers |>
+  filter(common == "Humpback whale") |>
+  count(year, top = recordedBy == top_observer) |>
+  pivot_wider(names_from = top, values_from = n, values_fill = 0,
+              names_prefix = "top_") |>
+  transmute(year,
+            humpback_all  = top_FALSE + top_TRUE,
+            humpback_excl = top_FALSE,
+            top_share     = top_TRUE / humpback_all) |>
+  left_join(inat_effort, by = "year") |>
+  mutate(per_1000_excl = 1000 * humpback_excl / inat_records)
+
 # --- B. Combine --------------------------------------------------------------
 
 effort <- inat_sightings |>
@@ -84,7 +112,8 @@ effort <- inat_sightings |>
 ratio <- platform_sightings |>
   mutate(humpbacks_per_orca = if_else(Orca > 0, `Humpback whale` / Orca, NA_real_))
 
-saveRDS(list(effort = effort, ratio = ratio, inat_effort = inat_effort),
+saveRDS(list(effort = effort, ratio = ratio, inat_effort = inat_effort,
+             humpback_by_observer = humpback_by_observer),
         here("data", "processed", "effort_by_year.rds"))
 
 # --- Report ------------------------------------------------------------------

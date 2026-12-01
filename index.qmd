@@ -38,7 +38,7 @@ cat(hero_stripes(whales, last_full_year))
 
 # More whales, or more watchers? [What 13,000 sightings say about the Salish Sea.]{.accent}
 
-Whale sightings in the Salish Sea have soared. Some of that is whales, and some of it is people with phones. This story untangles the two, using open records of humpback whales, orcas, and grey whales.
+Whale sightings in the Salish Sea have increased sharply. This story looks at how much of that reflects more whales and how much reflects more people looking, using open records of humpback whales, orcas, and grey whales.
 
 [Read the story](#more-whales-or-more-watchers){.btn .btn-accent} [Explore the map](map.qmd){.btn .btn-ghost} [Code on GitHub](https://github.com/emmabranch/salish-sea-whales){.btn .btn-ghost}
 
@@ -53,8 +53,8 @@ Whale sightings in the Salish Sea have soared. Some of that is whales, and some 
 cat(sprintf('<div class="stat-row lift">
 <div class="stat-box"><span class="num">%s</span><span class="lab">whale sightings after cleaning</span></div>
 <div class="stat-box"><span class="num">%s&times;</span><span class="lab">growth in iNaturalist marine records, 2015 to %s</span></div>
-<div class="stat-box"><span class="num">%s&times;</span><span class="lab">growth in humpback sightings over the same years</span></div>
-</div>', fmt(nrow(whales)), round(watchers_x), last_full_year, round(humpback_x)))
+<div class="stat-box"><span class="num">%s to %s</span><span class="lab">humpback sightings per orca sighting each year since 2015 (%s in 2010)</span></div>
+</div>', fmt(nrow(whales)), round(watchers_x), last_full_year, ratio_low, ratio_high, format(round(ratio_2010, 1), nsmall = 1)))
 ```
 
 ## More whales, or more watchers?
@@ -63,15 +63,15 @@ Scroll down. The chart changes as you read.
 
 :::::: {.cr-section}
 
-Humpback whale sightings in these records went from a few dozen a year around 2010 to more than 2,000 in `r last_full_year`. It looks like a population explosion. @cr-watchers
+Humpback whale sightings in these records went from a few dozen a year around 2010 to more than 2,000 in `r last_full_year`. @cr-watchers
 
-But sightings measure people as well as whales. Since 2015, iNaturalist records of marine life in the Salish Sea have grown about `r round(watchers_x)` times. Humpback sightings grew about `r round(humpback_x)` times. The watchers grew faster than the whales. @cr-watchers
+But sightings measure people as well as whales. Since 2015, iNaturalist records of marine life in the Salish Sea have grown about `r round(watchers_x)` times. Humpback sightings grew about `r round(humpback_x)` times. The watchers grew faster than the whale sightings. @cr-watchers
 
 So one fair comparison is whale sightings **per 1,000 iNaturalist marine observations**. If people simply log more of everything, that rate stays flat. @cr-rate
 
-For humpbacks it did not stay flat. It rose from about `r round(rate_2015, 1)` per 1,000 in 2015 to about `r round(rate_recent, 1)` in the last two years. Orca and grey whale rates drifted down over the same period. @cr-rate
+Humpback sightings rose from about `r round(rate_2015, 1)` per 1,000 in 2015 to about `r round(rate_recent, 1)` in the last two years. However, one iNaturalist user posted `r top_share_words` of all humpback records in `r last_full_year - 1` and `r last_full_year`. Excluding that user, the humpback rate was about `r round(rate_recent_excl, 1)` per 1,000, similar to 2015. Orca and grey whale rates decreased over the same period. @cr-rate
 
-That drift is expected: as more people use iNaturalist, they log more tide pools, birds, and seaweed, which dilutes every whale rate. A humpback rate that climbs anyway is a strong signal. @cr-rate
+Some decrease is expected: as more people use iNaturalist, they record more tide pools, birds, and seaweed, which lowers every whale rate. A stable humpback rate may therefore reflect some real increase, but on its own it isn't clear evidence of one. @cr-rate
 
 Look at 2020. iNaturalist records nearly doubled while every whale rate hit its lowest point. A likely explanation is that whale-watching boats largely stopped during the pandemic while beachcombing boomed. @cr-rate
 
@@ -84,7 +84,7 @@ This comparison is conservative. Sightings of Bigg's (mammal-eating) killer whal
 :::
 
 :::{#cr-rate}
-![](story/assets/per-1000-observations.png){fig-alt="Line chart of whale sightings per 1,000 iNaturalist marine observations from 2015. Humpbacks rise from about 3 to about 8 or 9, orcas fall, and grey whales stay low. 2020 is the lowest year for all three."}
+![](story/assets/per-1000-observations.png){fig-alt="Line chart of whale sightings per 1,000 iNaturalist marine observations from 2015. Humpbacks rise from about 3 to about 8 or 9 in the last two years, but a dashed line without the most active observer stays at about 3. Orcas fall, and grey whales stay low. 2020 is the lowest year for all three."}
 :::
 
 :::{#cr-orca}
@@ -95,11 +95,11 @@ This comparison is conservative. Sightings of Bigg's (mammal-eating) killer whal
 
 ## So, which is it?
 
-Both, but not equally. Most of the jump in raw sightings comes from more people looking. Once that is allowed for, humpbacks still rose, both against the background of everything people record and against orcas.
+Mostly watchers. Most of the increase in raw sightings reflects more people looking. After accounting for that, iNaturalist data alone don't show a clear increase in humpbacks. The comparison with orcas does: on the same platforms, there have been three to eight humpback sightings for every orca sighting since 2015, compared with fewer than one in 2010 and 2011.
 
-That matches what whale researchers report from direct photo-identification. The Seattle Times describes humpbacks in the Salish Sea recovering [at about 8% a year](https://www.spokesman.com/stories/2026/may/17/how-the-humpback-whale-made-a-massive-comeback-in-/), and [about 500 individual humpbacks](https://www.cbc.ca/1.6221049) have been documented in the region in recent years, after the population was wiped out by whaling in the early 1900s.
+The strongest evidence of recovery comes from photo-identification studies, which count individual whales. The Seattle Times describes humpbacks in the Salish Sea recovering [at about 8% a year](https://www.spokesman.com/stories/2026/may/17/how-the-humpback-whale-made-a-massive-comeback-in-/), and [about 500 individual humpbacks](https://www.cbc.ca/1.6221049) have been documented in the region in recent years, after the population was wiped out by whaling in the early 1900s.
 
-The broader lesson applies well beyond whales. Whenever counts come from people choosing to report them, a rise in reports is partly a rise in reporting. The fix is the same as in public health surveillance: find a measure of effort, or a comparison group seen by the same observers, and look at rates rather than raw counts.
+The broader lesson applies well beyond whales. Whenever counts come from people choosing to report them, a rise in reports is partly a rise in reporting. The fix is the same as in public health surveillance: find a measure of effort, or a comparison group seen by the same observers, look at rates rather than raw counts, and check whether a few observers account for most of the records.
 
 ## Keep exploring
 

@@ -46,6 +46,7 @@ An interactive data story about humpback whales, orcas, and grey whales in the S
 
 - These are opportunistic sightings, not systematic surveys. They show change in sightings relative to effort, not population size or trends in abundance.
 - iNaturalist activity is a partial measure of effort. It does not capture whale-watching boats or Happywhale contributors directly, and its growing mix of non-whale records dilutes every whale rate over time.
+- One iNaturalist user accounts for most humpback records in 2024 and 2025. The story shows the humpback rate with and without that user. Happywhale records in OBIS don't include the contributor, so the same check isn't possible for them.
 - Orcas are an imperfect comparison species: Bigg's killer whales have also become more common in the Salish Sea, so the humpback-per-orca comparison is conservative.
 - Early years have small numbers. The current year is left out of trends because it is incomplete.
 - The Salish Sea boundary is approximate.

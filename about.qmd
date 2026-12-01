@@ -11,6 +11,7 @@ source(here::here("R", "page_setup.R"))
 - **Data.** Occurrence records for humpback whales, orcas (killer whales), and grey whales, downloaded from [OBIS](https://obis.org) with the robis R package. The largest sources are Happywhale, iNaturalist research-grade observations, and the BC Cetacean Sightings Network.
 - **Cleaning.** `r fmt(n_raw)` records were downloaded. Records on land, records outside an approximate Salish Sea boundary, and likely duplicates (the same species, on the same day, within about 1 km) were removed, leaving `r fmt(nrow(whales))` sightings. Happywhale records one row per identified whale, so a group of four humpbacks becomes one sighting here.
 - **Effort.** The number of iNaturalist research-grade marine observations inside the boundary each year, from the OBIS statistics service.
+- **Observers.** One iNaturalist user accounts for most humpback records in 2024 and 2025, so the story also shows the humpback rate without that user. Happywhale records in OBIS don't include the contributor, so the same check isn't possible for them.
 - **Tools.** R (tidyverse, sf, robis), D3 for the interactive map, and Quarto with the closeread extension for this page. The code is [on GitHub](https://github.com/emmabranch/salish-sea-whales).
 
 ## Data credits

@@ -18,10 +18,28 @@ watchers_x <- with(inat, inat_records[year == last_full_year] / inat_records[yea
 hump <- effort$ratio
 humpback_x <- with(hump, `Humpback whale`[year == last_full_year] / `Humpback whale`[year == 2015])
 
+# Humpback sightings per orca sighting (Happywhale and iNaturalist)
+ratio_recent <- hump |> filter(year >= 2015, year <= last_full_year) |> pull(humpbacks_per_orca)
+ratio_low  <- round(min(ratio_recent))
+ratio_high <- round(max(ratio_recent))
+ratio_2010 <- hump$humpbacks_per_orca[hump$year == 2010]
+
 # Humpbacks per 1,000 iNaturalist observations
 rate <- effort$effort |> filter(common == "Humpback whale")
 rate_2015 <- rate$per_1000_observations[rate$year == 2015]
 rate_recent <- mean(rate$per_1000_observations[rate$year %in% (last_full_year - 1):last_full_year])
+
+# The same rate without the most active iNaturalist observer
+hbo <- effort$humpback_by_observer
+recent_years <- (last_full_year - 1):last_full_year
+rate_recent_excl <- mean(hbo$per_1000_excl[hbo$year %in% recent_years])
+top_share_recent <- with(filter(hbo, year %in% recent_years),
+                         sum(humpback_all - humpback_excl) / sum(humpback_all))
+top_share_words <- case_when(
+  top_share_recent >= 0.6 ~ "about two thirds",
+  top_share_recent >= 0.45 ~ "about half",
+  TRUE ~ paste0("about ", round(100 * top_share_recent), "%")
+)
 
 # Calendar shares
 cal <- story$calendar

@@ -162,6 +162,29 @@ near_vs_area <- near_routes |>
   ) |>
   select(common, starts_with("times"))
 print(near_vs_area)
+# ---- 3c. Check: the same comparison without the most active observer --------
+# One iNaturalist user posted most humpback records in recent years. Print the
+# shipping-lane and ferry comparison with and without them, to see whether the
+# map page's numbers depend on one person.
+raw_obs <- readRDS(here("data", "raw", "obis_whales_raw.rds")) |>
+  select(id, recordedBy)
+w_obs <- whales |>
+  st_drop_geometry() |>
+  left_join(raw_obs, by = c("obis_id" = "id"))
+last_full <- as.integer(format(Sys.Date(), "%Y")) - 1
+top_obs <- w_obs |>
+  filter(source == "iNaturalist", common == "Humpback whale", year == last_full) |>
+  count(recordedBy, sort = TRUE) |>
+  slice(1) |>
+  pull(recordedBy)
+check <- w_obs |>
+  filter(is.na(recordedBy) | recordedBy != top_obs) |>
+  group_by(common) |>
+  summarise(times_ferry = round(100 * mean(near_ferry) / area_share$pct_water_near_ferry, 1),
+            times_lane  = round(100 * mean(near_lane)  / area_share$pct_water_near_lane, 1))
+cat("\n== Check: near routes compared with water area, without the most active observer ==\n")
+print(check)
+
 saveRDS(list(area_share = area_share, near_vs_area = near_vs_area),
         here("data", "processed", "near_routes_vs_area.rds"))
 
