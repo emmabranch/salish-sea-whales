@@ -50,6 +50,7 @@ Whale sightings in the Salish Sea have increased sharply. This story uses 13,408
 
 ```{r stats}
 #| output: asis
+#| column: page
 cat(sprintf('<div class="stat-row lift">
 <div class="stat-box"><span class="num">%s</span><span class="lab">whale sightings after cleaning</span></div>
 <div class="stat-box"><span class="num">%s&times;</span><span class="lab">growth in iNaturalist marine records, 2015 to %s</span></div>

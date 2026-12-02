@@ -53,7 +53,7 @@
     "href": "index.html",
     "title": "Whales of the Salish Sea. More whales, or more watchers?",
     "section": "",
-    "text": "Portfolio project · R · D3 · open data\n\n\nWhale sightings in the Salish Sea have increased sharply. This story uses 13,408 open records of humpback whales, orcas, and grey whales (1971 to 2026) to look at how much of that reflects more whales and how much reflects more people looking.\nRead the story Explore the map Code on GitHub\nBackground: one stripe per year since 2000, brighter in years with more humpback whale sightings. Data: OBIS (Ocean Biodiversity Information System), 1971 to 2026, Salish Sea only."
+    "text": "Portfolio project · R · D3 · open data\n\n\nWhale sightings in the Salish Sea have increased sharply. This story uses 13,408 open records of humpback whales, orcas, and grey whales (1971 to 2026) to look at how much of that reflects more whales and how much reflects more people looking.\nRead the story Explore the map Code on GitHub\nBackground: one stripe per year since 2000, brighter in years with more humpback whale sightings. Data: OBIS (Ocean Biodiversity Information System), 1971 to 2026, Salish Sea only.\n13,408whale sightings after cleaning\n\n\n32×growth in iNaturalist marine records, 2015 to 2025\n\n\n3 to 8humpback sightings per orca sighting each year since 2015 (0.7 in 2010)"
   },
   {
     "objectID": "index.html#more-whales-or-more-watchers",
