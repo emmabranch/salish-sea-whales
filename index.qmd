@@ -36,9 +36,9 @@ cat(hero_stripes(whales, last_full_year))
 
 [Portfolio project · R · D3 · open data]{.eyebrow}
 
-# More whales, or more watchers? [What 13,000 sightings say about the Salish Sea.]{.accent}
+# Whales of the Salish Sea. [More whales, or more watchers?]{.accent}
 
-Whale sightings in the Salish Sea have increased sharply. This story looks at how much of that reflects more whales and how much reflects more people looking, using open records of humpback whales, orcas, and grey whales.
+Whale sightings in the Salish Sea have increased sharply. This story uses 13,408 open records of humpback whales, orcas, and grey whales (1971 to 2026) to look at how much of that reflects more whales and how much reflects more people looking.
 
 [Read the story](#more-whales-or-more-watchers){.btn .btn-accent} [Explore the map](map.qmd){.btn .btn-ghost} [Code on GitHub](https://github.com/emmabranch/salish-sea-whales){.btn .btn-ghost}
 
