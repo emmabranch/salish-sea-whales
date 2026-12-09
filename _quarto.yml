@@ -30,7 +30,7 @@ website:
       - href: listen.qmd
         text: Listen
       - href: about.qmd
-        text: About the data
+        text: About
     right:
       - icon: github
         href: https://github.com/emmabranch/salish-sea-whales

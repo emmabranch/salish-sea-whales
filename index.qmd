@@ -106,4 +106,4 @@ The broader lesson applies well beyond whales. Whenever counts come from people 
 
 - **[Map](map.qmd):** a year of sightings month by month, which seasons each species visits, and how close whales come to ferry routes and shipping lanes.
 - **[Listen](listen.qmd):** orca calls, humpback song, and a humpback with a ship, drawn as live spectrograms.
-- **[About the data](about.qmd):** how the sightings were cleaned, and where every dataset comes from.
+- **[About](about.qmd):** how the sightings were cleaned, and where every dataset comes from.
