@@ -10,3 +10,6 @@ story/.quarto/
 data/raw/lpr_*.zip
 data/raw/statcan_provinces/
 **/*.quarto_ipynb
+
+# Local copy of the monthly build check output
+_check/

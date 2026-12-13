@@ -1,5 +1,7 @@
 # Whales of the Salish Sea: more whales, or more watchers?
 
+[![Monthly build check](https://github.com/emmabranch/salish-sea-whales/actions/workflows/monthly-check.yml/badge.svg)](https://github.com/emmabranch/salish-sea-whales/actions/workflows/monthly-check.yml)
+
 An interactive data story about humpback whales, orcas, and grey whales in the Salish Sea, and how much of the rise in sightings is really more people watching.
 
 **Live site:** [emmabranch.github.io/salish-sea-whales](https://emmabranch.github.io/salish-sea-whales/) | **Code:** this repository | **More projects:** [github.com/emmabranch](https://github.com/emmabranch)

@@ -9,7 +9,11 @@ whales <- readRDS(here("data", "processed", "whales.rds"))
 effort <- readRDS(here("data", "processed", "effort_by_year.rds"))
 story  <- readRDS(here("data", "processed", "story_data.rds"))
 
-last_full_year <- as.integer(format(Sys.Date(), "%Y")) - 1
+# Last complete calendar year in the data. Taken from the data rather than
+# today's date, so re-rendering in a new year does not treat a partial year
+# (the download ran in November 2026) as complete.
+last_date <- max(as.Date(whales$date), na.rm = TRUE)
+last_full_year <- as.integer(format(last_date, "%Y")) - (format(last_date, "%m-%d") != "12-31")
 fmt <- function(x) format(round(x), big.mark = ",")
 
 # Watchers and humpbacks, growth since 2015

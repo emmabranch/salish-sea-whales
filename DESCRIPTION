@@ -1,0 +1,19 @@
+Type: Project
+Package: salishseawhales
+Title: Whales of the Salish Sea
+Version: 1.0.0
+Description: Packages needed to render the site from the processed data in
+    data/processed/. Used by the monthly build check in
+    .github/workflows/monthly-check.yml. The data pipeline scripts in R/ need
+    a few more (robis, osmdata, sf, tigris, av) and are run by hand.
+License: MIT + file LICENSE
+Imports:
+    ggplot2,
+    here,
+    plotly,
+    ragg,
+    rmarkdown,
+    knitr,
+    scales,
+    systemfonts,
+    tidyverse
